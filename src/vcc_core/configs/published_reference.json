@@ -1,0 +1,49 @@
+{
+  "scope": "Values transcribed from the project's original experiment reports. They are comparison context and are not inputs to any computation in this package.",
+  "transfer": {
+    "metric_count": 13,
+    "spearman_lfc_by_target": {
+      "hepg2": 0.494,
+      "jurkat": 0.344,
+      "k562": 0.304,
+      "rpe1": 0.531
+    },
+    "comparison_mean_rank": {
+      "eight_parameter_transfer": 1.92,
+      "pie": 2.08
+    },
+    "note": "The comparison ranks require prediction files for all competing methods; this package does not substitute its recomputed transfer row into those published ranks."
+  },
+  "shared_specific": {
+    "definition": "continuous delta; target gene excluded; four-fold mean of per-perturbation Pearson correlations; perturbation set = the unseen_ctx (seen-perturbation) query of each fold restricted to the perturbations measured in all four cell lines",
+    "setting": "unseen_ctx",
+    "baseline_other3_mean": {
+      "total_pearson": 0.32423593197524836,
+      "n_perturbations_by_target": {
+        "hepg2": 461,
+        "jurkat": 452,
+        "k562": 448,
+        "rpe1": 463
+      },
+      "source": "source table of the published shared-versus-specific figure, row 'other 3cell line mean'",
+      "note": "Full precision, so this is a hard anchor rather than a three-decimal one. It is the only published shared/specific row this package recomputes end to end; the competitor rows below need their prediction files (see docs/PREDICTIONS.md)."
+    },
+    "models": {
+      "PIE": {
+        "total_pearson": 0.315,
+        "common_pearson": 0.531,
+        "specific_partial_pearson": 0.155
+      },
+      "Rhaister-O": {
+        "total_pearson": 0.315,
+        "common_pearson": 0.951,
+        "specific_partial_pearson": 0.027
+      },
+      "TabICL_y128e8": {
+        "total_pearson": 0.323,
+        "common_pearson": 0.521,
+        "specific_partial_pearson": 0.167
+      }
+    }
+  }
+}

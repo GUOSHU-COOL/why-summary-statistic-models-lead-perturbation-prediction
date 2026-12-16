@@ -1,0 +1,124 @@
+{
+  "scope": "published anchors for the transfer metrics and for the other-three-line shared/specific row, plus evaluator invariants; competitor predictions are not reconstructed",
+  "passed": true,
+  "checks": [
+    {
+      "name": "hepg2: Spearman LFC against published three-decimal anchor",
+      "actual": 0.494235098361969,
+      "reference": 0.494,
+      "absolute_difference": 0.00023509836196899947,
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "name": "hepg2: nearest control-expression donor",
+      "actual": "rpe1",
+      "expected": "rpe1",
+      "passed": true
+    },
+    {
+      "name": "hepg2: exactly seven weights and one temperature",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "jurkat: Spearman LFC against published three-decimal anchor",
+      "actual": 0.34423214197158813,
+      "reference": 0.344,
+      "absolute_difference": 0.0002321419715881623,
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "name": "jurkat: nearest control-expression donor",
+      "actual": "k562",
+      "expected": "k562",
+      "passed": true
+    },
+    {
+      "name": "jurkat: exactly seven weights and one temperature",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "k562: Spearman LFC against published three-decimal anchor",
+      "actual": 0.3040485680103302,
+      "reference": 0.304,
+      "absolute_difference": 4.8568010330207745e-05,
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "name": "k562: nearest control-expression donor",
+      "actual": "jurkat",
+      "expected": "jurkat",
+      "passed": true
+    },
+    {
+      "name": "k562: exactly seven weights and one temperature",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "rpe1: Spearman LFC against published three-decimal anchor",
+      "actual": 0.5309351682662964,
+      "reference": 0.531,
+      "absolute_difference": 6.483173370364081e-05,
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "name": "rpe1: nearest control-expression donor",
+      "actual": "hepg2",
+      "expected": "hepg2",
+      "passed": true
+    },
+    {
+      "name": "rpe1: exactly seven weights and one temperature",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "other-three-line baseline: total Pearson against the published shared/specific value",
+      "setting": "unseen_ctx",
+      "actual": 0.32423597369988516,
+      "reference": 0.32423593197524836,
+      "absolute_difference": 4.17246368011881e-08,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "shared/specific perturbation counts match the published four folds",
+      "actual": {
+        "hepg2": 461,
+        "jurkat": 452,
+        "k562": 448,
+        "rpe1": 463
+      },
+      "expected": {
+        "hepg2": 461,
+        "jurkat": 452,
+        "k562": 448,
+        "rpe1": 463
+      },
+      "passed": true
+    },
+    {
+      "name": "evaluator invariant: other-three-line baseline common_pearson is one",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "evaluator invariant: other-three-line baseline has undefined specific partial correlation",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    }
+  ]
+}

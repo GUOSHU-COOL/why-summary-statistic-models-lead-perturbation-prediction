@@ -1,0 +1,37 @@
+{
+  "format": "vcc-core-private-runtime-parts-v1",
+  "bundle": {
+    "name": "vcc_core_private_bundle.zip",
+    "bytes": 288455427,
+    "sha256": "8bfb39e4fbdec082283d19bc9eda344ea55136978318b0541a49d89fc40de834"
+  },
+  "chunk_bytes": 95500000,
+  "parts": [
+    {
+      "name": "vcc_core_private_bundle.zip.part-00",
+      "bytes": 95500000,
+      "sha256": "544351425451219b0753d43a859b139969672e94ce6dcd9ecf4ee14c377bd136"
+    },
+    {
+      "name": "vcc_core_private_bundle.zip.part-01",
+      "bytes": 95500000,
+      "sha256": "9e9acc7b0522ac5c390ad19facd1273d2dd3168e849681484c4aea6562fb1e54"
+    },
+    {
+      "name": "vcc_core_private_bundle.zip.part-02",
+      "bytes": 95500000,
+      "sha256": "9926cbb0b331a5139bd6ff21835a922da2180a60bdb26f0c8bf1459292eaa470"
+    },
+    {
+      "name": "vcc_core_private_bundle.zip.part-03",
+      "bytes": 1955427,
+      "sha256": "fa804c475b39e54dc1da398b855e6e166cbd40d9ea50b34cf9bedf6bbb86c7e2"
+    }
+  ],
+  "snapshot": {
+    "path": "data/responses/preprocessed/pie_core_stats.npz",
+    "bytes": 244163214,
+    "sha256": "c93baaf055952c950300a9ea362f9ca170db8fe3d0edbf5a1f5a196db4aafdcd"
+  },
+  "github_note": "Each part is below GitHub's 100 MiB ordinary-file limit; Git LFS is not required."
+}

@@ -1,0 +1,43 @@
+# Changelog
+
+## Unreleased
+
+### Fixed
+
+- **The shared/specific decomposition ran on the wrong perturbation set.**
+  `shared_perturbations()` built its set from the `unseen_ctx_pert` split (the
+  unseen-perturbation task, 177/186/190/175 pairs per fold), while the published
+  decomposition is defined on `unseen_ctx` (the seen-perturbation task) restricted to the
+  perturbations measured in all four cell lines (461/452/448/463). The definitions were
+  identical, so nothing failed — the other-three-line baseline simply came out at 0.31042
+  instead of the published 0.32424, with nothing in the package saying so. The two
+  settings are now named constants, the baseline defaults to the published one, and every
+  output row records which set produced it.
+
+- **The snapshot shipped only one of the two splits.** `pie_core_stats.npz` carried
+  `unseen_ctx_pert` alone, so the split needed for the published decomposition was absent
+  from the 286 MB bundle. Both splits are now stored. The snapshot is
+  `pie_core_stats_v2.npz`: 244,163,214 bytes, 4,736 delta rows (was 4,655), sha256
+  `c93baaf055952c950300a9ea362f9ca170db8fe3d0edbf5a1f5a196db4aafdcd`.
+
+- **Two of the automatic checks could not fail.** "common Pearson is one" and "the
+  specific partial correlation is undefined" hold by construction for a prediction that
+  *is* the shared component, so they passed on the wrong perturbation set too. They are
+  relabelled as evaluator invariants, and the suite now also checks the recomputed
+  baseline total against the published 0.32423593197524836 (tolerance 1e-05, current
+  residual 4.2e-08) and the four pair counts. 14 checks became 16.
+
+- The private bundle builder hard-coded the snapshot's size and checksum, which would
+  have gone stale on any rebuild. Both are now read from the file.
+
+### Added
+
+- `expected_results/`: the outputs of a verified run, and `scripts/compare_results.py` to
+  diff a fresh run against them value by value.
+- `requirements-lock.txt`: the exact versions that produced those outputs.
+- `docs/REPRODUCING.md`, and a `--setting` flag on `vcc-core shared-specific`.
+
+### Unchanged
+
+- The eight-parameter transfer model and its 13 metrics are untouched; the four-fold
+  means moved by at most 7.5e-09, which is float32 noise from the reordered snapshot.

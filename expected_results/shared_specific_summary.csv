@@ -1,0 +1,4 @@
+model,setting,total_pearson,common_pearson,specific_partial_pearson
+other-three-line mean,unseen_ctx,0.32423597369988516,1.0,
+other-three-line mean,unseen_ctx_pert,0.3104176257539079,1.0,
+eight-parameter transfer,unseen_ctx_pert,0.29680907250331323,0.41726840701394824,0.17804414068678254

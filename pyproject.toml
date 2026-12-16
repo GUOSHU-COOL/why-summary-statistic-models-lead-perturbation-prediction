@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vcc-core-repro"
+version = "0.1.0"
+description = "Reproducible shared/specific evaluation and eight-parameter response transfer for PIE data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "huggingface-hub>=0.28,<2",
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "pandas>=2.1,<3",
+  "requests>=2.31,<3",
+  "scipy>=1.11,<2",
+]
+
+[project.scripts]
+vcc-core = "vcc_core.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vcc_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,21 @@
+# Exact versions that produced the numbers committed in expected_results/.
+#
+# pyproject.toml deliberately keeps wide ranges so the package stays installable;
+# this file is the narrow pin for anyone who wants bit-comparable output. The model
+# itself is deterministic — zero-initialized parameters, a hand-written Adam loop, no
+# RNG anywhere — so differences across versions come only from floating-point
+# reduction order in NumPy and from tie handling in scipy's rank transform.
+#
+#   python -m pip install -r requirements-lock.txt
+#
+# Reference platform: CPython 3.12.3, arm64 macOS (Darwin 23.6.0).
+
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+huggingface-hub==0.36.0
+requests==2.34.2
+
+# Development only.
+pytest==8.4.2

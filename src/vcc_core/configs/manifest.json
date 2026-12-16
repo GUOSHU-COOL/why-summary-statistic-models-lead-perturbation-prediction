@@ -1,0 +1,76 @@
+{
+  "datasets": {
+    "responses": {
+      "repo": "arcinstitute/PIE_replogle_nadig_essential",
+      "revision": "20c9faef76fc96fdc809871340bd93499413dfe7",
+      "url": "https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential",
+      "patterns": [
+        "preprocessed/contexts.yaml",
+        "preprocessed/ctrl_means.npy",
+        "preprocessed/ctx_ids.npy",
+        "preprocessed/delta_p.npy",
+        "preprocessed/fdr.npy",
+        "preprocessed/lfc_true.npy",
+        "preprocessed/meta.json",
+        "preprocessed/pert_ids.npy",
+        "preprocessed/tested.npy"
+      ]
+    },
+    "splits": {
+      "repo": "arcinstitute/PIE_splits",
+      "revision": "396ab9563175ee887750c9eed7ccaea6f5fdbf50",
+      "url": "https://huggingface.co/datasets/arcinstitute/PIE_splits",
+      "patterns": [
+        "replogle_wdataset/unseen_ctx/*/*.json",
+        "replogle_wdataset/unseen_ctx_pert/*/*.json"
+      ]
+    },
+    "sources": {
+      "repo": "arcinstitute/PIE_sources",
+      "revision": "fb624a5158a7f37dfa13a015cdacadb985549d26",
+      "url": "https://huggingface.co/datasets/arcinstitute/PIE_sources",
+      "patterns": [
+        "depmap_gene_effect/embeddings.npy",
+        "depmap_gene_effect/meta.json",
+        "esm2/embeddings.npy",
+        "esm2/meta.json",
+        "ncbi_text/meta.json",
+        "ncbi_text/offsets.npy",
+        "perturbation_text/embeddings.npy",
+        "perturbation_text/meta.json",
+        "string_space/embeddings.npy",
+        "string_space/meta.json"
+      ]
+    }
+  },
+  "contexts": [
+    "hepg2",
+    "jurkat",
+    "k562",
+    "rpe1"
+  ],
+  "snapshot": {
+    "filename": "pie_core_stats_v2.npz",
+    "url": "https://github.com/GUOSHU-COOL/vcc-core-repro/releases/download/v0.1.0/pie_core_stats_v2.npz",
+    "sha256": "c93baaf055952c950300a9ea362f9ca170db8fe3d0edbf5a1f5a196db4aafdcd",
+    "bytes": 244163214,
+    "rows": {
+      "primary_transfer": 4057,
+      "delta_with_shared_specific": 4736
+    },
+    "splits": [
+      "unseen_ctx",
+      "unseen_ctx_pert"
+    ],
+    "response_genes": 6642
+  },
+  "similarity_sources": [
+    "esm2",
+    "string_space",
+    "depmap_gene_effect",
+    "ncbi_text",
+    "perturbation_text",
+    "hgnc_family",
+    "string_network"
+  ]
+}

@@ -1,0 +1,5 @@
+fold,n_perturbations,total_pearson,common_pearson,specific_partial_pearson
+hepg2,461,0.33794497683460295,1.0,
+jurkat,452,0.3085113123046094,1.0,
+k562,448,0.2930807409588104,1.0,
+rpe1,463,0.357406864701518,1.0,
