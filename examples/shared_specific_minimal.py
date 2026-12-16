@@ -145,10 +145,11 @@ def real_data(data_dir: Path, fold: str = "hepg2") -> None:
 
 
 def main() -> None:
+    repository = Path(__file__).resolve().parents[1]
     for candidate in (
-        Path(__file__).resolve().parents[1] / ".vcc_core_private/data",
-        Path(__file__).resolve().parents[1] / ".vcc_core/data",
-        Path(__file__).resolve().parents[1] / "work/data",
+        repository / ".vcc_core_private/runtime/data",  # scripts/reproduce_private.py
+        repository / ".vcc_core/data",                 # vcc-core download / reproduce
+        repository / "work/data",                      # a manual full-PIE checkout
     ):
         if (candidate / "responses/preprocessed").exists():
             real_data(candidate)
