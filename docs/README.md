@@ -11,6 +11,10 @@ Read in this order if you are new to the package.
 | [REFERENCE_RESULTS.md](REFERENCE_RESULTS.md) | Which published values are recomputed here and which are only quoted |
 | [PREDICTIONS.md](PREDICTIONS.md) | How to score another model's predictions with the same evaluator |
 
+The shared/specific decomposition is also written out on its own, with the definition in
+twenty lines and nothing else, in [`examples/shared_specific_minimal.py`](../examples/shared_specific_minimal.py).
+Run it to see the definition applied to one fold of real data.
+
 Two points are easy to miss and both are covered in METHOD.md:
 
 - The two analyses run on **different perturbation sets**. Only the `unseen_ctx` row of

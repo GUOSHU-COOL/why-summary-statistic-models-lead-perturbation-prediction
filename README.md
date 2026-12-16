@@ -42,6 +42,7 @@ src/vcc_core/        the implementation, importable on its own
   verification.py      the automatic checks that make a run fail loudly
   assets/, configs/    pinned priors, dataset revisions, transcribed published values
 scripts/             reproduce_private.py, build_private_colab.py, compare_results.py
+examples/            the shared/specific decomposition written out to be read
 private_runtime/     the runtime input, split into GitHub-sized parts, with checksums
 expected_results/    the outputs of a verified run, for comparison only — never an input
 docs/                data, method, metrics, reproduction and reference-value documents

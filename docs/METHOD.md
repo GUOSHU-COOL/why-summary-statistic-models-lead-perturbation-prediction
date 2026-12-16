@@ -51,3 +51,11 @@ must not be read against the published table: scoring the identical definition o
 The implementation lives in `src/vcc_core/shared_specific.py`, where the two settings are
 named `PUBLISHED_SETTING` and `TRANSFER_SETTING`. Every summary JSON, the summary CSV and
 the report record which one produced each row.
+
+For reading rather than running, `examples/shared_specific_minimal.py` contains the same
+definition with the file handling stripped away: three short functions, then the same
+computation applied to one fold of real data, printing a per-fold total that matches
+`expected_results/shared_specific/baseline_other3_mean.per_fold.csv`. Its synthetic
+fallback also shows why the specific score has to be a partial correlation — a prediction
+correlated with nothing scores near zero there, where
+`pearson(prediction - common, truth - common)` would reward it.
