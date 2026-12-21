@@ -85,7 +85,7 @@ def main(argv=None) -> None:
     ap.add_argument("--responses", type=Path, required=True, help="PIE preprocessed/ directory")
     ap.add_argument("--splits", type=Path, required=True, help="PIE_splits/replogle_wdataset directory")
     ap.add_argument("--sources", type=Path, required=True, help="PIE_sources directory")
-    ap.add_argument("--raw-pvalues", type=Path, required=True, help="raw_pvalues_pie_20c9fae.npy (see docs/TABICL.md)")
+    ap.add_argument("--raw-pvalues", type=Path, required=True, help="raw_pvalues_pie_20c9fae.npy (build with scripts/tabicl/build_raw_pvalues.py)")
     ap.add_argument("--checkpoint", type=Path, required=True, help="tabicl-regressor-v2-20260212.ckpt")
     ap.add_argument("--out", type=Path, required=True, help="output root; one sub-directory per fold")
     ap.add_argument("--folds", nargs="+", help="override the folds in the config")

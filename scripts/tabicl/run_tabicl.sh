@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Train + predict the four held-out folds, then score and aggregate.
-# Usage: scripts/tabicl/run_tabicl.sh <checkpoint.ckpt> <raw_pvalues.npy> [extra adapter args, e.g. --folds k562]
+# Usage: scripts/tabicl/run_tabicl.sh <checkpoint.ckpt> data/raw_pvalues_pie_20c9fae.npy [extra adapter args, e.g. --folds k562]
 set -euo pipefail
 CKPT="$1"; RAWP="$2"; shift 2
 DATA="${DATA_DIR:-data}"; OUT="${OUT_DIR:-results/tabicl}"
