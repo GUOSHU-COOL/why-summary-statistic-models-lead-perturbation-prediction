@@ -15,4 +15,4 @@ data/splits/replogle_wdataset/ arcinstitute/PIE_splits                   @ 396ab
 data/sources/                  arcinstitute/PIE_sources (5 of its sources) @ fb624a5158a7
 ```
 
-One input is not a public download: `tabicl-regressor-v2-20260212.ckpt` (SHA-256 `0db9cb53…ae7a`, 114 MB); see [docs/TABICL.md](../docs/TABICL.md).
+The TabICL checkpoint is cited, not copied: `jingang/TabICL` on Hugging Face, file `tabicl-regressor-v2-20260212.ckpt` (SHA-256 `0db9cb53…ae7a`). Download command in [docs/TABICL.md](../docs/TABICL.md).

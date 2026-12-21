@@ -45,9 +45,15 @@ the adapter; scoring runs on a CPU.
 
 ## Inputs beyond the standard download
 
-1. **TabICL checkpoint** `tabicl-regressor-v2-20260212.ckpt`, 114,324,594 bytes. The code refuses to run unless its
-   SHA-256 is `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a`.
-   Auto-download is switched off, so a wrong checkpoint cannot be picked up silently.
+1. **TabICL checkpoint** (cited, not redistributed). We use the public file
+   `tabicl-regressor-v2-20260212.ckpt` from <https://huggingface.co/jingang/TabICL>, with the `tabicl==2.2.0` package
+   (Qu, Holzmüller, Le Morvan, Varoquaux; BSD-3-Clause). 114,324,594 bytes, SHA-256
+   `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a` (identical to the hash Hugging Face lists for that file).
+   Download it with
+   ```bash
+   python -c "from huggingface_hub import hf_hub_download as d; print(d('jingang/TabICL', 'tabicl-regressor-v2-20260212.ckpt', local_dir='data/checkpoints'))"
+   ```
+   The code refuses to run unless the SHA-256 matches, and auto-download is switched off, so a different checkpoint cannot be picked up silently.
 2. **Raw DE p-values** `raw_pvalues_pie_20c9fae.npy` (5459 x 6642, float32). These are the `p_value` column of the public
    PIE files `de/{K562,RPE1,hepg2,jurkat}.parquet` (arcinstitute/PIE_replogle_nadig_essential, about 1.2 GB), arranged
    to match `preprocessed/lfc_true.npy`; the `preprocessed/` folder itself only ships FDRs. Rebuild it with
@@ -63,7 +69,7 @@ the adapter; scoring runs on a CPU.
 ```bash
 python scripts/tabicl/download_data.py --with-de             # public inputs -> data/
 python scripts/tabicl/build_raw_pvalues.py                  # raw p-values from the public de/*.parquet
-scripts/tabicl/run_tabicl.sh /path/to/tabicl-regressor-v2-20260212.ckpt data/raw_pvalues_pie_20c9fae.npy
+scripts/tabicl/run_tabicl.sh data/checkpoints/tabicl-regressor-v2-20260212.ckpt data/raw_pvalues_pie_20c9fae.npy
 python scripts/tabicl/compare_tabicl.py results/tabicl/four_fold_summary.json
 ```
 
