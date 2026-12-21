@@ -1,0 +1,15 @@
+{
+  "name": "tabicl_five_source",
+  "seed": 42,
+  "sources": ["esm2", "string_space", "depmap_gene_effect", "perturbation_text", "ncbi_text"],
+  "source_pca_components": 128,
+  "output_components": 128,
+  "n_estimators": 8,
+  "folds": ["k562", "hepg2", "jurkat", "rpe1"],
+  "settings": ["unseen_ctx", "unseen_pert", "unseen_ctx_pert"],
+  "foundation_checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+  "foundation_checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+  "data_revision": "20c9faef76fc96fdc809871340bd93499413dfe7",
+  "split_revision": "396ab9563175ee887750c9eed7ccaea6f5fdbf50",
+  "sources_revision": "fb624a5158a7f37dfa13a015cdacadb985549d26"
+}

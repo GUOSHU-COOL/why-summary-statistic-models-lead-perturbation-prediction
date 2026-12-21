@@ -22,9 +22,10 @@ vcc-core = "vcc_core.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9"]
+tabicl = ["scikit-learn>=1.3", "tabicl==2.2.0", "torch>=2.2"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/vcc_core"]
+packages = ["src/vcc_core", "src/vcc_tabicl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
