@@ -62,24 +62,32 @@ Download commands: [data/README.md](data/README.md). Pinned revisions: `src/vcc_
 
 ## Run and reproduce
 
-### Experiments 1 and 2: unseen cell line (CPU, minutes, offline after installation)
-
-One command runs both and writes `results/report.html`:
+### Experiment 1: unseen cell line, seen perturbations (shared / specific; CPU, about a minute)
 
 ```bash
-python scripts/reproduce_private.py
-python scripts/compare_results.py        # diff against expected_results/
-python -m pytest                         # unit tests
+python scripts/reproduce_private.py --experiment shared_specific
 ```
 
-Where each experiment's output lands in `results/`:
+Output in `results/shared_specific/`; the check against the published row is `results/verification_shared_specific.json`.
+The rows labelled `unseen_ctx` are the ones comparable with the paper. To score another model's predictions with this evaluator: [PREDICTIONS](docs/PREDICTIONS.md).
 
-| Experiment | Held-out setting | Output |
-|---|---|---|
-| 1. Shared / specific | seen perturbations, `unseen_ctx` | `shared_specific/` (rows labelled `unseen_ctx` are the ones comparable with the paper) |
-| 2. Eight-parameter transfer | unseen perturbations, `unseen_ctx_pert` | `transfer/`, plus the same model scored by the shared/specific evaluator in `shared_specific/` |
+### Experiment 2: unseen cell line, unseen perturbations (eight-parameter transfer; CPU, a few minutes)
 
-Scoring another model's predictions with the experiment 1 evaluator: [PREDICTIONS](docs/PREDICTIONS.md).
+```bash
+python scripts/reproduce_private.py --experiment transfer
+```
+
+Output in `results/transfer/` (parameters, 13 metrics per fold) and, for the same model scored by the shared/specific evaluator, `results/shared_specific/eight_parameter_transfer/`. Checks: `results/verification_transfer.json`.
+
+### Combine the two, compare with the reference, run tests
+
+```bash
+python scripts/reproduce_private.py --experiment report    # needs both experiments above; writes results/report.html
+python scripts/compare_results.py                          # diff against expected_results/
+python -m pytest
+```
+
+`python scripts/reproduce_private.py` with no flag runs experiments 1, 2 and the report in one go.
 
 ### Experiment 3: TabICL (GPU, about 1.5 h per held-out line)
 
