@@ -1,37 +1,39 @@
 # VCC core reproduction
 
-Code for three analyses on the PIE Replogle–Nadig response benchmark (four cell lines: HepG2, Jurkat, K562, RPE1):
+Code for three analyses on the PIE Replogle–Nadig response benchmark (four cell lines: HepG2, Jurkat, K562, RPE1).
+Each cell line is held out in turn and predicted from the other three. The analyses differ in **what is held out**:
 
-| # | Analysis | Code | Details |
-|---|---|---|---|
-| 1 | **Eight-parameter response transfer**: predict a held-out cell line's perturbation responses from the other three with seven similarity weights and one temperature | `src/vcc_core/transfer.py` | [METHOD](docs/METHOD.md) |
-| 2 | **Shared / cell-line-specific decomposition** of responses and of any model's predictions | `src/vcc_core/shared_specific.py` | [METHOD](docs/METHOD.md), [PREDICTIONS](docs/PREDICTIONS.md) |
-| 3 | **TabICL five-source adapter**: a frozen tabular foundation model fed five knowledge sources plus basal expression | `src/vcc_tabicl/` | [TABICL](docs/TABICL.md) |
+| # | Analysis | Held out | PIE split | Code | Details |
+|---|---|---|---|---|---|
+| 1 | **Shared / cell-line-specific decomposition** of responses and of any model's predictions | unseen cell line, **seen** perturbations | `unseen_ctx` | `src/vcc_core/shared_specific.py` | [METHOD](docs/METHOD.md), [PREDICTIONS](docs/PREDICTIONS.md) |
+| 2 | **Eight-parameter response transfer** (seven similarity weights and one temperature) | unseen cell line, **unseen** perturbations | `unseen_ctx_pert` | `src/vcc_core/transfer.py` | [METHOD](docs/METHOD.md) |
+| 3 | **TabICL five-source adapter**: a frozen tabular foundation model fed five knowledge sources plus basal expression | all three settings are scored; the headline numbers use `unseen_ctx` | `unseen_ctx`, `unseen_pert`, `unseen_ctx_pert` | `src/vcc_tabicl/` | [TABICL](docs/TABICL.md) |
 
-Analyses 1 and 2 share the package `vcc_core` and one command; analysis 3 is the package `vcc_tabicl` and needs a GPU.
-Metrics for all three come from the same independent implementation of the PIE metrics ([METRICS](docs/METRICS.md)).
+The two settings select different perturbation sets, so their numbers are not comparable with each other
+(see [METHOD](docs/METHOD.md)). Analyses 1 and 2 share the package `vcc_core`; analysis 3 is `vcc_tabicl` and needs a GPU.
+All metrics come from one independent implementation of the PIE metrics ([METRICS](docs/METRICS.md)).
 
 > **Paper:** *TODO: title, authors, venue/preprint link.*
 
 ## Repository layout
 
-```text
-README.md  LICENSE  CHANGELOG.md  THIRD_PARTY_NOTICES.md
-pyproject.toml  requirements-lock.txt  requirements-tabicl.txt  environment.yml   # pinned environments
-src/vcc_core/      analyses 1-2 (transfer model, shared/specific, metrics, snapshot, CLI)
-src/vcc_tabicl/    analysis 3 (adapter, scoring, aggregation)
-configs/tabicl/    hyper-parameters, pinned data revisions, seed
-src/vcc_core/configs/   pinned data manifest and published reference values for analyses 1-2
-data/              downloaded inputs (git-ignored); see data/README.md
-scripts/           reproduce_private.py, compare_results.py; scripts/tabicl/ for analysis 3
-examples/  notebooks/  tests/
-expected_results/  verified outputs: top level = analyses 1-2, tabicl/ = analysis 3
-docs/              method, metrics, data, reproduction notes
-```
+| Path | Contents |
+|---|---|
+| `src/vcc_core/` | analyses 1–2: shared/specific evaluator, transfer model, metrics, data snapshot, CLI |
+| `src/vcc_tabicl/` | analysis 3: adapter, scoring, aggregation |
+| `configs/tabicl/` | TabICL hyper-parameters, pinned data revisions, seed |
+| `src/vcc_core/configs/` | pinned data manifest and published reference values for analyses 1–2 |
+| `data/` | downloaded inputs (git-ignored), see [data/README.md](data/README.md) |
+| `scripts/` | `reproduce_private.py`, `compare_results.py`; `scripts/tabicl/` for analysis 3 |
+| `expected_results/` | verified outputs: top level for analyses 1–2, `tabicl/` for analysis 3 |
+| `docs/` | method, metrics, data, reproduction notes |
+| `examples/`, `notebooks/`, `tests/` | minimal example, Colab notebooks, unit tests |
+| `requirements-lock.txt`, `requirements-tabicl.txt`, `environment.yml`, `pyproject.toml` | pinned environments |
+| `LICENSE`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md` | license (MIT), third-party terms, change log |
 
 ## Environment
 
-Analyses 1-2 (CPU, Python >= 3.10; reference platform CPython 3.12.3):
+Analyses 1–2 (CPU, Python >= 3.10; reference platform CPython 3.12.3):
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -44,20 +46,25 @@ Analysis 3 (Python 3.12, NVIDIA GPU, CUDA 12.8 wheels):
 conda env create -f environment.yml && conda activate vcc-tabicl
 ```
 
-## Data
+## Data and where it comes from
 
 | Input | Source | Used by |
 |---|---|---|
-| Response tables, splits, knowledge sources | public Hugging Face datasets `arcinstitute/PIE_*`, revisions pinned in `src/vcc_core/configs/manifest.json` and `configs/tabicl/five_source.json` | all |
-| Compact runtime snapshot (244 MB) | split into four parts under `private_runtime/`, checksummed | 1, 2 |
-| Raw DE p-values | rebuilt from the public `de/*.parquet` by `scripts/tabicl/build_raw_pvalues.py` | 3 |
-| TabICL checkpoint | cited: `jingang/TabICL`, `tabicl-regressor-v2-20260212.ckpt`, SHA-256 checked at run time | 3 |
+| Response tables | [`arcinstitute/PIE_replogle_nadig_essential`](https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential) @ `20c9faef76fc` (Hugging Face) | 1, 2, 3 |
+| Train/test splits | [`arcinstitute/PIE_splits`](https://huggingface.co/datasets/arcinstitute/PIE_splits) @ `396ab9563175` | 1, 2, 3 |
+| Knowledge sources (ESM2, STRING, DepMap, NCBI text, perturbation text) | [`arcinstitute/PIE_sources`](https://huggingface.co/datasets/arcinstitute/PIE_sources) @ `fb624a5158a7` | 2, 3 |
+| Raw DE p-values | the `de/*.parquet` files of the response dataset above, rearranged by `scripts/tabicl/build_raw_pvalues.py` | 3 |
+| Compact runtime snapshot (244 MB) | committed in four checksummed parts under `private_runtime/` | 1, 2 |
+| TabICL checkpoint | [`jingang/TabICL`](https://huggingface.co/jingang/TabICL), file `tabicl-regressor-v2-20260212.ckpt`; SHA-256 checked at run time, not redistributed | 3 |
+| HGNC gene families, STRING v12 edges | reduced tables in `src/vcc_core/assets/` with provenance beside them | 2 |
 
-Download commands: [data/README.md](data/README.md) and [DATA.md](docs/DATA.md).
+Download commands: [data/README.md](data/README.md). Pinned revisions: `src/vcc_core/configs/manifest.json` and `configs/tabicl/five_source.json`.
 
 ## Run and reproduce
 
-**Analyses 1 and 2** (minutes on a CPU, offline after installation; open `results/report.html` afterwards):
+### Experiments 1 and 2: unseen cell line (CPU, minutes, offline after installation)
+
+One command runs both and writes `results/report.html`:
 
 ```bash
 python scripts/reproduce_private.py
@@ -65,7 +72,16 @@ python scripts/compare_results.py        # diff against expected_results/
 python -m pytest                         # unit tests
 ```
 
-**Analysis 3** (about 1.5 GPU-hours per held-out line):
+Where each experiment's output lands in `results/`:
+
+| Experiment | Held-out setting | Output |
+|---|---|---|
+| 1. Shared / specific | seen perturbations, `unseen_ctx` | `shared_specific/` (rows labelled `unseen_ctx` are the ones comparable with the paper) |
+| 2. Eight-parameter transfer | unseen perturbations, `unseen_ctx_pert` | `transfer/`, plus the same model scored by the shared/specific evaluator in `shared_specific/` |
+
+Scoring another model's predictions with the experiment 1 evaluator: [PREDICTIONS](docs/PREDICTIONS.md).
+
+### Experiment 3: TabICL (GPU, about 1.5 h per held-out line)
 
 ```bash
 python scripts/tabicl/download_data.py --with-de
@@ -75,13 +91,11 @@ scripts/tabicl/run_tabicl.sh data/checkpoints/tabicl-regressor-v2-20260212.ckpt 
 python scripts/tabicl/compare_tabicl.py results/tabicl/four_fold_summary.json
 ```
 
-Scoring another model's predictions with the same evaluator: [PREDICTIONS](docs/PREDICTIONS.md).
-
 ## Reproducibility
 
-- Analyses 1-2 are deterministic: zero-initialised parameters, a hand-written Adam loop, no random numbers. Versions pinned in `requirements-lock.txt`.
-- Analysis 3 fixes the seed to 42 everywhere (`configs/tabicl/five_source.json`). GPU inference is not bit-reproducible across hardware, so `compare_tabicl.py` allows 0.01 per metric.
-- What was and was not re-verified for each analysis is stated in [REFERENCE_RESULTS](docs/REFERENCE_RESULTS.md) and [TABICL](docs/TABICL.md).
+- Experiments 1–2 are deterministic: zero-initialised parameters, a hand-written Adam loop, no random numbers. Versions are pinned in `requirements-lock.txt`.
+- Experiment 3 fixes the seed to 42 (`configs/tabicl/five_source.json`). GPU inference is not bit-reproducible across hardware, so `compare_tabicl.py` allows 0.01 per metric.
+- What was and was not re-verified is stated in [REFERENCE_RESULTS](docs/REFERENCE_RESULTS.md) and [TABICL](docs/TABICL.md).
 
 ## Citation
 
