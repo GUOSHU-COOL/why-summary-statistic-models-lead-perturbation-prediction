@@ -1,0 +1,26 @@
+{
+  "unseen_ctx": {
+    "binary_auprc": 0.21400609612464905,
+    "sig_jaccard": 0.18252024054527283,
+    "direction_match": 0.8070225715637207,
+    "spearman_nsig": 0.7317265272140503,
+    "spearman_lfc": 0.5521683692932129,
+    "discrimination_score_l1": 0.7324980549128807
+  },
+  "unseen_pert": {
+    "binary_auprc": 0.29074538747469586,
+    "sig_jaccard": 0.1978594015041987,
+    "direction_match": 0.7802358468373617,
+    "spearman_nsig": 0.6167396306991577,
+    "spearman_lfc": 0.5007761816183726,
+    "discrimination_score_l1": 0.6812611539165513
+  },
+  "unseen_ctx_pert": {
+    "binary_auprc": 0.18026815354824066,
+    "sig_jaccard": 0.14385685324668884,
+    "direction_match": 0.7129641175270081,
+    "spearman_nsig": 0.5524914860725403,
+    "spearman_lfc": 0.3383652865886688,
+    "discrimination_score_l1": 0.6322444564629529
+  }
+}

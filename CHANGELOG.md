@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `src/vcc_tabicl/`, `configs/tabicl/`, `scripts/tabicl/`, `docs/TABICL.md`, `expected_results/tabicl/`: the five-source TabICL reproduction, scored with this repository's own PIE metrics (agrees with the original scoring to 2.8e-8).
+
 ### Fixed
 
 - **The shared/specific decomposition ran on the wrong perturbation set.**

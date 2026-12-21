@@ -27,3 +27,15 @@ python scripts/compare_results.py
 - [方法](docs/METHOD.md) · [指标](docs/METRICS.md) · [数据来源](docs/DATA.md) · [其他模型评分接口](docs/PREDICTIONS.md)
 - [复算值与论文参考值的区别](docs/REFERENCE_RESULTS.md)：缺少预测文件的外部模型仅列论文参考值。
 - [完整文档](docs/README.md)
+
+## TabICL 五源复现
+
+用五种知识来源（ESM2、STRING、DepMap、扰动文本、NCBI 文本）加基础表达，让冻结的 TabICL 预测留出细胞系的扰动响应；四折结果在 [`expected_results/tabicl/`](expected_results/tabicl/)。
+
+```bash
+python -m pip install -r requirements-tabicl.txt && python -m pip install -e . --no-deps   # 或 conda env create -f environment.yml
+python scripts/tabicl/download_data.py
+scripts/tabicl/run_tabicl.sh <tabicl 检查点.ckpt> <raw_pvalues_pie_20c9fae.npy>
+```
+
+需要 GPU、一个 TabICL 检查点和一个原始 p 值矩阵，后两者不在仓库内。完整说明、校验范围和未验证部分见 [docs/TABICL.md](docs/TABICL.md)。随机种子固定为 42（[`configs/tabicl/five_source.json`](configs/tabicl/five_source.json)）。

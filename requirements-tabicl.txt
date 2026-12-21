@@ -1,0 +1,14 @@
+# Exact versions that produced expected_results/tabicl/ (NVIDIA A800 80GB, CUDA 12.8 wheels).
+# Install on top of the base package:
+#   python -m pip install -r requirements-tabicl.txt && python -m pip install -e . --no-deps
+#
+# The 2026-12-20 runs used CPython 3.12.14.
+numpy==2.4.6
+scipy==1.18.0
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+torch==2.10.0          # the runs used the +cu128 build: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+tabicl==2.2.0
+huggingface-hub==0.36.0
+pandas==3.0.6
