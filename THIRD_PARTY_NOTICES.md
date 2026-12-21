@@ -10,4 +10,4 @@ The default scientific inputs are the public Hugging Face datasets `arcinstitute
 
 The release attachment `pie_core_stats_v1.npz` is a row-wise subset of the pinned `arcinstitute/PIE_replogle_nadig_essential` preprocessed response arrays and canonical splits from `arcinstitute/PIE_splits`. It contains no additional annotations. Its source revisions, checksum, and the exact row-selection rule are recorded in `configs/manifest.json` and `src/vcc_core/snapshot.py`.
 
-A root software license has not been selected in this workspace. Select one before publication, taking the separate fixture and data terms above into account.
+The code in this repository is released under the MIT License (`LICENSE`). That license covers only the code written for this project; it does not relax the terms of the PIE fixture (CC BY-NC-SA 4.0), the source datasets, or the TabICL checkpoint and package (BSD-3-Clause, https://huggingface.co/jingang/TabICL), which keep their own terms.
