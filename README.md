@@ -34,8 +34,9 @@ python scripts/compare_results.py
 
 ```bash
 python -m pip install -r requirements-tabicl.txt && python -m pip install -e . --no-deps   # 或 conda env create -f environment.yml
-python scripts/tabicl/download_data.py
-scripts/tabicl/run_tabicl.sh <tabicl 检查点.ckpt> <raw_pvalues_pie_20c9fae.npy>
+python scripts/tabicl/download_data.py --with-de
+python scripts/tabicl/build_raw_pvalues.py      # 原始 p 值，由 PIE 公开的 de/*.parquet 重建
+scripts/tabicl/run_tabicl.sh <tabicl 检查点.ckpt> data/raw_pvalues_pie_20c9fae.npy
 ```
 
-需要 GPU、一个 TabICL 检查点和一个原始 p 值矩阵，后两者不在仓库内。完整说明、校验范围和未验证部分见 [docs/TABICL.md](docs/TABICL.md)。随机种子固定为 42（[`configs/tabicl/five_source.json`](configs/tabicl/five_source.json)）。
+需要 GPU 和一个 TabICL 检查点（不在仓库内，运行时核对 SHA-256）。完整说明、校验范围和未验证部分见 [docs/TABICL.md](docs/TABICL.md)。随机种子固定为 42（[`configs/tabicl/five_source.json`](configs/tabicl/five_source.json)）。

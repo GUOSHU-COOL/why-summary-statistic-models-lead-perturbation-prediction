@@ -43,23 +43,27 @@ reference runs used one NVIDIA A800 80 GB with CUDA 12.8 wheels. The full four-f
 issues 4 folds × 3 views × 128 regressors; each fold took about 1.5 hours there (recorded as `elapsed_seconds`). A GPU is required for
 the adapter; scoring runs on a CPU.
 
-## Inputs that are not public
+## Inputs beyond the standard download
 
 1. **TabICL checkpoint** `tabicl-regressor-v2-20260212.ckpt`, 114,324,594 bytes. The code refuses to run unless its
    SHA-256 is `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a`.
    Auto-download is switched off, so a wrong checkpoint cannot be picked up silently.
-2. **Raw differential-expression p-values** `raw_pvalues_pie_20c9fae.npy`: a float matrix of shape 5459 × 6642 for the
-   PIE response table at revision `20c9faef76fc`. The public dataset ships FDRs but not raw p-values; these
-   were recomputed with the GPU Welch DE tool (`gpudge` v0.7.0) and are used only for the `neglogp` view that
-   yields the predicted DE probability. **This file is not in the repository** (145 MB) and cannot be rebuilt from the public
-   files alone. Without it, the `lfc` and `delta` views still run, but the DE-calling metrics
-   (`binary_auprc`, `sig_jaccard`, …) cannot be reproduced.
+2. **Raw DE p-values** `raw_pvalues_pie_20c9fae.npy` (5459 x 6642, float32). These are the `p_value` column of the public
+   PIE files `de/{K562,RPE1,hepg2,jurkat}.parquet` (arcinstitute/PIE_replogle_nadig_essential, about 1.2 GB), arranged
+   to match `preprocessed/lfc_true.npy`; the `preprocessed/` folder itself only ships FDRs. Rebuild it with
+   ```bash
+   python scripts/tabicl/download_data.py --with-de
+   python scripts/tabicl/build_raw_pvalues.py
+   ```
+   The rebuilt file was compared with the matrix used for the reference runs and is **identical**
+   (`numpy.array_equal`). It is used only for the `neglogp` view that yields the predicted DE probability.
 
 ## Run
 
 ```bash
-python scripts/tabicl/download_data.py                       # public inputs -> data/
-scripts/tabicl/run_tabicl.sh /path/to/tabicl-regressor-v2-20260212.ckpt /path/to/raw_pvalues_pie_20c9fae.npy
+python scripts/tabicl/download_data.py --with-de             # public inputs -> data/
+python scripts/tabicl/build_raw_pvalues.py                  # raw p-values from the public de/*.parquet
+scripts/tabicl/run_tabicl.sh /path/to/tabicl-regressor-v2-20260212.ckpt data/raw_pvalues_pie_20c9fae.npy
 python scripts/tabicl/compare_tabicl.py results/tabicl/four_fold_summary.json
 ```
 
