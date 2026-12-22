@@ -19,7 +19,7 @@ STATS_FILENAME = "pie_core_stats.npz"
 STATS_FORMAT = "vcc-core-pie-core-stats-v1"
 # Only a fallback; configs/manifest.json holds the pinned URL and checksum.
 DEFAULT_URL = (
-    "https://github.com/GUOSHU-COOL/vcc-core-repro/releases/download/"
+    "https://github.com/GUOSHU-COOL/why-summary-statistic-models-lead-perturbation-prediction/releases/download/"
     "v0.1.0/pie_core_stats_v2.npz"
 )
 

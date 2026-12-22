@@ -51,7 +51,7 @@
   ],
   "snapshot": {
     "filename": "pie_core_stats_v2.npz",
-    "url": "https://github.com/GUOSHU-COOL/vcc-core-repro/releases/download/v0.1.0/pie_core_stats_v2.npz",
+    "url": "https://github.com/GUOSHU-COOL/why-summary-statistic-models-lead-perturbation-prediction/releases/download/v0.1.0/pie_core_stats_v2.npz",
     "sha256": "c93baaf055952c950300a9ea362f9ca170db8fe3d0edbf5a1f5a196db4aafdcd",
     "bytes": 244163214,
     "rows": {
