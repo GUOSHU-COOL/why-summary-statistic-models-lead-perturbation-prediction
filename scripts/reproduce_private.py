@@ -121,7 +121,8 @@ def check_release_assets(package: Path) -> dict[str, dict[str, object]]:
     return checked
 
 
-def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool) -> None:
+def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool, experiment: str) -> None:
+    """experiment: shared_specific (1) | transfer (2) | report (combine both) | all."""
     release = read_parts_manifest()
     bundle = assemble_bundle(work_dir, release)
     runtime = extract_inputs(bundle, work_dir, release["snapshot"])
@@ -139,25 +140,33 @@ def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool) 
     from vcc_core.reporting import write_report
     from vcc_core.shared_specific import TRANSFER_SETTING, evaluate_baseline, evaluate_model
     from vcc_core.transfer import run_transfer
-    from vcc_core.verification import verify_run
+    from vcc_core.verification import verify_run, verify_shared_specific, verify_transfer
 
     package = package_root()
     checked_files = check_release_assets(package)
     data_dir = runtime / "data"
     snapshot = runtime / release["snapshot"]["path"]
     output_dir.mkdir(parents=True, exist_ok=True)
+    do_1 = experiment in ("shared_specific", "all")
+    do_2 = experiment in ("transfer", "all")
 
-    print("1/3 用供体响应重新拟合四折八参数模型并计算 13 个指标……", flush=True)
-    run_transfer(data_dir, output_dir, steps=steps)
-    print("2/3 计算共享／特异分解和其他三系均值基线……", flush=True)
-    evaluate_baseline(data_dir, output_dir / "shared_specific")
-    evaluate_baseline(data_dir, output_dir / "shared_specific", setting=TRANSFER_SETTING)
-    evaluate_model(
-        data_dir,
-        output_dir / "transfer",
-        output_dir / "shared_specific",
-        model="eight_parameter_transfer",
-    )
+    if do_1:
+        print("实验 1（未见细胞系、已见扰动）：共享／特异分解，其他三系均值基线……", flush=True)
+        evaluate_baseline(data_dir, output_dir / "shared_specific")
+        if experiment == "shared_specific":
+            verify_shared_specific(output_dir)
+    if do_2:
+        print("实验 2（未见细胞系、未见扰动）：用供体响应拟合四折八参数模型并计算 13 个指标……", flush=True)
+        run_transfer(data_dir, output_dir, steps=steps)
+        evaluate_baseline(data_dir, output_dir / "shared_specific", setting=TRANSFER_SETTING)
+        evaluate_model(
+            data_dir,
+            output_dir / "transfer",
+            output_dir / "shared_specific",
+            model="eight_parameter_transfer",
+        )
+        if experiment == "transfer":
+            verify_transfer(output_dir)
 
     manifest_payload = {
         "datasets": manifest()["datasets"],
@@ -168,7 +177,11 @@ def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool) 
         },
     }
     (output_dir / "run_manifest.json").write_text(json.dumps(manifest_payload, indent=2) + "\n", encoding="utf-8")
-    print("3/3 自动核验并生成报告……", flush=True)
+    if experiment in ("shared_specific", "transfer"):
+        print(f"完成：实验 {'1' if do_1 else '2'} 的自动核验全部通过（verification_{experiment}.json）。", flush=True)
+        print("两个实验都跑完后，用 --experiment report 合并核验并生成报告。", flush=True)
+        return
+    print("自动核验并生成报告……", flush=True)
     verified = verify_run(output_dir)
     write_report(output_dir)
     print(f"完成：{len(verified['checks'])} 项自动核验全部通过。", flush=True)
@@ -180,9 +193,16 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR)
     parser.add_argument("--steps", type=int, default=400)
+    parser.add_argument(
+        "--experiment",
+        choices=("shared_specific", "transfer", "report", "all"),
+        default="all",
+        help="shared_specific = experiment 1 (seen perturbations); transfer = experiment 2 (unseen perturbations); "
+        "report = combine both existing results into the verification and report; all = run 1, 2 and report.",
+    )
     parser.add_argument("--prepare-only", action="store_true", help="Only verify and restore the committed inputs.")
     args = parser.parse_args(argv)
-    reproduce(args.output_dir.resolve(), args.work_dir.resolve(), args.steps, args.prepare_only)
+    reproduce(args.output_dir.resolve(), args.work_dir.resolve(), args.steps, args.prepare_only, args.experiment)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 
 ### Added
 
+- `scripts/reproduce_private.py --experiment {shared_specific,transfer,report,all}`: the two analyses can be run and verified separately (per-experiment `verification_*.json`); the combined run is unchanged and still agrees with `expected_results/` (182 values within 1e-06).
 - `src/vcc_tabicl/`, `configs/tabicl/`, `scripts/tabicl/`, `docs/TABICL.md`, `expected_results/tabicl/`: the five-source TabICL reproduction, scored with this repository's own PIE metrics (agrees with the original scoring to 2.8e-8).
 
 ### Fixed
