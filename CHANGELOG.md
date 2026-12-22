@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Changed
+
+- The README is organised around the paper's claims: each experiment is listed with the
+  figure it reproduces, followed by the values the reproduction lands on and their status.
+  The Chinese run notes (`运行说明_中文.md`) follow the same structure.
+- The quoted TabICL row of the shared/specific comparison is now the five-source adapter of
+  this repository (0.348 / 0.630 / 0.176, Fig. 3e); the earlier single-source variant is not
+  used in the paper and has been removed from `published_reference.json`. The quoted
+  13-metric mean ranks are the paper's current ones (2.0 TabICL, 2.5 PIE, 2.6 transfer;
+  first on 6, 4 and 2 metrics). The report's comparison table is now generated from that
+  file instead of being hard-coded.
+
 ### Added
 
 - `scripts/reproduce_private.py --experiment {shared_specific,transfer,report,all}`: the two analyses can be run and verified separately (per-experiment `verification_*.json`); the combined run is unchanged and still agrees with `expected_results/` (182 values within 1e-06).

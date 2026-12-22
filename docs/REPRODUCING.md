@@ -3,12 +3,12 @@
 Two paths. Both are offline after dependencies are installed, and both end in
 `results/report.html` plus a set of machine-readable tables.
 
-## From the repository (what collaborators use)
+## From the repository
 
 ```bash
 python -m pip install -e .
-python scripts/reproduce_private.py --experiment shared_specific   # experiment 1: seen perturbations
-python scripts/reproduce_private.py --experiment transfer          # experiment 2: unseen perturbations
+python scripts/reproduce_private.py --experiment shared_specific   # experiment 1 (Fig. 3e): seen perturbations
+python scripts/reproduce_private.py --experiment transfer          # experiment 2 (Fig. 4d): unseen perturbations
 python scripts/reproduce_private.py --experiment report            # combine, verify, write the report
 ```
 
@@ -63,7 +63,7 @@ seed to set and no autodiff library to match.
 | The 13 metrics of the transfer model | recomputed from data; four per-fold Spearman LFC values are checked against published three-decimal anchors |
 | The other-three-line shared/specific baseline | recomputed from data; checked against the published 0.32423593197524836 to 4.2e-08 |
 | The number of perturbations scored per fold | checked against the published 461/452/448/463 |
-| The published PIE, Rhaister-O and TabICL shared/specific rows | **quoted, not recomputed** — their prediction files are not in the public PIE datasets. Supply them as described in [PREDICTIONS.md](PREDICTIONS.md) and the evaluator will recompute them |
+| The PIE, Rhaister-O and five-source TabICL rows of Fig. 3e | **quoted, not recomputed** — their prediction files are not in the public PIE datasets. Supply them as described in [PREDICTIONS.md](PREDICTIONS.md) and the evaluator will recompute them |
 | The published cross-model mean ranks | **quoted** — they need every competing method's predictions |
 | The eight-parameter model's own shared/specific row | computed on the unseen-perturbation set, where the model predicts. No published counterpart; do not read it against the table above |
 
@@ -74,6 +74,6 @@ python -m pip install -e '.[dev]'
 python -m pytest
 ```
 
-Twelve tests: the PIE metric contract against a frozen upstream oracle, tied ranks and
+Fourteen tests: the PIE metric contract against a frozen upstream oracle, tied ranks and
 metric direction, the exact eight-parameter gradient against central differences, the
 snapshot's handling of both splits, and the checksums of the committed prior assets.

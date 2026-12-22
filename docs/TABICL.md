@@ -1,6 +1,7 @@
 # TabICL five-source adapter
 
-This page covers the TabICL reproduction: what it computes, how to run it, what it was
+This is the TabICL entry compared in the paper's Fig. 3e and Fig. 4d: our own five-source
+adapter, not the TabICL pipeline of Palla et al. This page covers its reproduction: what it computes, how to run it, what it was
 checked against, and which inputs you have to obtain yourself.
 
 ## What it does
@@ -101,8 +102,10 @@ python -m vcc_tabicl.score --responses data/responses/preprocessed \
 
 All three settings and every per-fold value are in
 [`expected_results/tabicl/four_fold_summary.csv`](../expected_results/tabicl/four_fold_summary.csv).
-The PIE paper's published TabICL numbers are not these: this is the five-source variant, and the
-adapter is an exploratory re-implementation rather than the published tfm-perturbation benchmark.
+These are the paper's TabICL numbers for the `unseen_ctx` task. They are not the PIE paper's
+published TabICL numbers: the adapter is our own re-implementation, not the published
+tfm-perturbation benchmark. In the shared/specific decomposition (Fig. 3e) the same
+predictions give total / shared / specific partial Pearson of 0.348 / 0.630 / 0.176.
 
 ## What was verified, and what was not
 

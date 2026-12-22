@@ -40,6 +40,6 @@ Published comparison values on the published set (four-fold means; not recompute
 |---|---:|---:|---:|
 | PIE | 0.315 | 0.531 | 0.155 |
 | Rhaister-O | 0.315 | 0.951 | 0.027 |
-| TabICL y128e8 | 0.323 | 0.521 | 0.167 |
+| TabICL five source | 0.348 | 0.630 | 0.176 |
 
 To recompute another model, provide four `<target>.npz` files containing `perturbations` and a full-gene-axis `delta` array; see docs/PREDICTIONS.md.

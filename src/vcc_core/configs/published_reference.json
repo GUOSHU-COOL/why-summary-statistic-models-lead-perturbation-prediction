@@ -9,10 +9,16 @@
       "rpe1": 0.531
     },
     "comparison_mean_rank": {
-      "eight_parameter_transfer": 1.92,
-      "pie": 2.08
+      "tabicl_five_source": 2.0,
+      "pie": 2.5,
+      "eight_parameter_transfer": 2.6
     },
-    "note": "The comparison ranks require prediction files for all competing methods; this package does not substitute its recomputed transfer row into those published ranks."
+    "note": "Mean ranks and wins over the 13 unique metrics of the paper's Fig. 4d (the duplicated Jaccard counted once). They require prediction files for every competing method, so this package does not recompute them; it reports its own full metric table and learned parameters.",
+    "comparison_metrics_won": {
+      "tabicl_five_source": 6,
+      "pie": 4,
+      "eight_parameter_transfer": 2
+    }
   },
   "shared_specific": {
     "definition": "continuous delta; target gene excluded; four-fold mean of per-perturbation Pearson correlations; perturbation set = the unseen_ctx (seen-perturbation) query of each fold restricted to the perturbations measured in all four cell lines",
@@ -39,11 +45,12 @@
         "common_pearson": 0.951,
         "specific_partial_pearson": 0.027
       },
-      "TabICL_y128e8": {
-        "total_pearson": 0.323,
-        "common_pearson": 0.521,
-        "specific_partial_pearson": 0.167
+      "TabICL_five_source": {
+        "total_pearson": 0.348,
+        "common_pearson": 0.63,
+        "specific_partial_pearson": 0.176
       }
-    }
+    },
+    "models_note": "Four-fold means of the paper's Fig. 3e. The TabICL row is the five-source adapter of this repository (src/vcc_tabicl/); the earlier single-source variant is not used in the paper."
   }
 }

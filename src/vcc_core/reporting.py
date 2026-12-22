@@ -125,9 +125,11 @@ def write_report(output_dir: str | Path) -> None:
         "",
         "| Published model | Total | Common | Specific partial |",
         "|---|---:|---:|---:|",
-        "| PIE | 0.315 | 0.531 | 0.155 |",
-        "| Rhaister-O | 0.315 | 0.951 | 0.027 |",
-        "| TabICL y128e8 | 0.323 | 0.521 | 0.167 |",
+        *(
+            f"| {name.replace('_', ' ')} | {row['total_pearson']:.3f} | {row['common_pearson']:.3f} "
+            f"| {row['specific_partial_pearson']:.3f} |"
+            for name, row in published_shared["models"].items()
+        ),
         "",
         "To recompute another model, provide four `<target>.npz` files containing `perturbations` and a full-gene-axis `delta` array; see docs/PREDICTIONS.md.",
     ]
