@@ -101,7 +101,7 @@ python scripts/tabicl/compare_tabicl.py results/tabicl/four_fold_summary.json
   title  = {Why Summary-Statistic-Based Models Lead in Perturbation Prediction? The Impact of Data Heterogeneity and Reliance on Cross-Context Similarity},
   author = {TODO},
   year   = {2026},
-  url    = {https://github.com/GUOSHU-COOL/why-summary-statistic-models-lead-perturbation-prediction}
+  url    = {https://github.com/GUOSHU-COOL/vcc-core-repro}
 }
 ```
 
