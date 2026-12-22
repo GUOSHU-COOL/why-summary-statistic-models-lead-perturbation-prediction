@@ -1,7 +1,6 @@
-# VCC core reproduction
+# Why Summary-Statistic-Based Models Lead in Perturbation Prediction? The Impact of Data Heterogeneity and Reliance on Cross-Context Similarity
 
-Code for three analyses on the PIE Replogle–Nadig response benchmark (four cell lines: HepG2, Jurkat, K562, RPE1).
-Each cell line is held out in turn and predicted from the other three. The analyses differ in **what is held out**:
+Code to reproduce the key results of the paper. The data are the public PIE Replogle–Nadig response benchmark (four cell lines: HepG2, Jurkat, K562, RPE1); each cell line is held out in turn and predicted from the other three. Three analyses carry the paper's conclusions, and they differ in **what is held out**:
 
 | # | Analysis | Held out | PIE split | Code | Details |
 |---|---|---|---|---|---|
@@ -13,7 +12,7 @@ The two settings select different perturbation sets, so their numbers are not co
 (see [METHOD](docs/METHOD.md)). Analyses 1 and 2 share the package `vcc_core`; analysis 3 is `vcc_tabicl` and needs a GPU.
 All metrics come from one independent implementation of the PIE metrics ([METRICS](docs/METRICS.md)).
 
-> **Paper:** *TODO: title, authors, venue/preprint link.*
+> **Paper:** *Why Summary-Statistic-Based Models Lead in Perturbation Prediction? The Impact of Data Heterogeneity and Reliance on Cross-Context Similarity.* Authors, venue and preprint link: *TODO*.
 
 ## Repository layout
 
@@ -50,9 +49,9 @@ conda env create -f environment.yml && conda activate vcc-tabicl
 
 | Input | Source | Used by |
 |---|---|---|
-| Response tables | [`arcinstitute/PIE_replogle_nadig_essential`](https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential) @ `20c9faef76fc` (Hugging Face) | 1, 2, 3 |
-| Train/test splits | [`arcinstitute/PIE_splits`](https://huggingface.co/datasets/arcinstitute/PIE_splits) @ `396ab9563175` | 1, 2, 3 |
-| Knowledge sources (ESM2, STRING, DepMap, NCBI text, perturbation text) | [`arcinstitute/PIE_sources`](https://huggingface.co/datasets/arcinstitute/PIE_sources) @ `fb624a5158a7` | 2, 3 |
+| Response tables | [`arcinstitute/PIE_replogle_nadig_essential`](https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential) (Hugging Face) | 1, 2, 3 |
+| Train/test splits | [`arcinstitute/PIE_splits`](https://huggingface.co/datasets/arcinstitute/PIE_splits) | 1, 2, 3 |
+| Knowledge sources (ESM2, STRING, DepMap, NCBI text, perturbation text) | [`arcinstitute/PIE_sources`](https://huggingface.co/datasets/arcinstitute/PIE_sources) | 2, 3 |
 | Raw DE p-values | the `de/*.parquet` files of the response dataset above, rearranged by `scripts/tabicl/build_raw_pvalues.py` | 3 |
 | Compact runtime snapshot (244 MB) | committed in four checksummed parts under `private_runtime/` | 1, 2 |
 | TabICL checkpoint | [`jingang/TabICL`](https://huggingface.co/jingang/TabICL), file `tabicl-regressor-v2-20260212.ckpt`; SHA-256 checked at run time, not redistributed | 3 |
@@ -79,16 +78,6 @@ python scripts/reproduce_private.py --experiment transfer
 
 Output in `results/transfer/` (parameters, 13 metrics per fold) and, for the same model scored by the shared/specific evaluator, `results/shared_specific/eight_parameter_transfer/`. Checks: `results/verification_transfer.json`.
 
-### Combine the two, compare with the reference, run tests
-
-```bash
-python scripts/reproduce_private.py --experiment report    # needs both experiments above; writes results/report.html
-python scripts/compare_results.py                          # diff against expected_results/
-python -m pytest
-```
-
-`python scripts/reproduce_private.py` with no flag runs experiments 1, 2 and the report in one go.
-
 ### Experiment 3: TabICL (GPU, about 1.5 h per held-out line)
 
 ```bash
@@ -108,11 +97,11 @@ python scripts/tabicl/compare_tabicl.py results/tabicl/four_fold_summary.json
 ## Citation
 
 ```bibtex
-@misc{TODO_vcc_core_repro,
-  title  = {TODO},
+@misc{summary_statistic_models_perturbation,
+  title  = {Why Summary-Statistic-Based Models Lead in Perturbation Prediction? The Impact of Data Heterogeneity and Reliance on Cross-Context Similarity},
   author = {TODO},
   year   = {2026},
-  url    = {https://github.com/GUOSHU-COOL/vcc-core-repro}
+  url    = {https://github.com/GUOSHU-COOL/why-summary-statistic-models-lead-perturbation-prediction}
 }
 ```
 
