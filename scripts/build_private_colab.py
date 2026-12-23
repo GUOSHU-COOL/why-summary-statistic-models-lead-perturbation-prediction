@@ -128,7 +128,7 @@ def build_notebook(bundle_sha256: str, target: Path) -> None:
             raise ValueError(f"cannot embed triple-single-quoted source: {filename}")
         embedded[filename] = source
 
-    source_cell = "# 全部实现直接写在笔记本中；首次运行时还原为可导入模块。\n"
+    source_cell = "# The whole implementation is embedded in this notebook; the first run writes it back out as importable modules.\n"
     source_cell += "from pathlib import Path\n\n"
     source_cell += 'SOURCE_DIR = RUNTIME_ROOT / "src" / "vcc_core"\n'
     source_cell += "SOURCE_DIR.mkdir(parents=True, exist_ok=True)\n"
@@ -138,23 +138,30 @@ def build_notebook(bundle_sha256: str, target: Path) -> None:
     source_cell += "}\n\n"
     source_cell += "for filename, source in EMBEDDED_SOURCES.items():\n"
     source_cell += '    (SOURCE_DIR / filename).write_text(source, encoding="utf-8")\n'
-    source_cell += 'print(f"已写入 {len(EMBEDDED_SOURCES)} 个实现模块：{SOURCE_DIR}")\n'
+    source_cell += 'print(f"Wrote {len(EMBEDDED_SOURCES)} implementation modules to {SOURCE_DIR}")\n'
 
     cells = [
         _cell(
             "markdown",
-            """# VCC 核心结果：私有 Colab 一键复现
+            """# The paper's core results, reproduced in a self-contained Colab
 
-这个笔记本不访问 GitHub，也不需要 Hugging Face 登录。八参数迁移、13 个指标、共享／特异评测、核验和报告代码全部直接写在本笔记本中。
+This notebook reaches neither GitHub nor Hugging Face. The eight-parameter transfer, the 13
+metrics, the shared/specific evaluation, the checks and the report are all embedded in the
+notebook itself.
 
-私有协作者只需要拥有同一个私有 Google Drive 文件夹的读取权限，并在其中同时看到本笔记本和 `vcc_core_private_bundle.zip`。笔记本默认从 `MyDrive/VCC/vcc_core_private_bundle.zip` 读取运行数据。首次找不到数据包时，下面的单元会提供一次性的上传按钮；上传后可在 Drive 中保存一份供下一次运行使用。
+A reader needs read access to one Google Drive folder holding both this notebook and
+`vcc_core_private_bundle.zip`. By default the runtime input is read from
+`MyDrive/VCC/vcc_core_private_bundle.zip`. If it is not found on the first run, the cell
+below offers a one-off upload button and can keep a copy on Drive for next time.
 
-选择一个普通 CPU 运行时即可。完整计算需要数分钟。运行结束后表、图和 HTML 报告会直接显示；所有文件位于本会话的 `/content/vcc_core_private/results`。
+An ordinary CPU runtime is enough; the full computation takes a few minutes. The tables,
+the figure and the HTML report are displayed at the end, and every file is written to
+`/content/vcc_core_private/results` in this session.
 """,
         ),
         _cell(
             "code",
-            """# 私有 Drive 模式；也可以只运行后面的单元并上传本地数据包。
+            """# Drive mode; you can instead run the cells below and upload a local bundle.
 import os
 import shutil
 import sys
@@ -181,7 +188,7 @@ print("Colab:", IN_COLAB, "| runtime:", RUNTIME_ROOT)
         ),
         _cell(
             "code",
-            f"""# 解析并安装一个私有运行数据包。整个数据包只保存输入数据和文档，不保存本次答案。
+            f"""# Resolve and install the runtime bundle. It holds input data and documentation only, never this run's answers.
 import hashlib
 import os
 from pathlib import Path
@@ -195,18 +202,18 @@ candidates.extend([DRIVE_BUNDLE, LOCAL_BUNDLE, REPO_BUNDLE])
 bundle = next((path for path in candidates if path.exists()), None)
 
 if bundle is None and IN_COLAB:
-    print("没有在私有 Drive 找到数据包。请选择本地的 vcc_core_private_bundle.zip，只需上传一次。")
+    print("No bundle found on Drive. Choose a local vcc_core_private_bundle.zip; one upload is enough.")
     uploaded = files.upload()
     if not uploaded:
-        raise RuntimeError("没有收到私有运行数据包")
+        raise RuntimeError("No runtime bundle was received")
     uploaded_name = next(iter(uploaded))
     bundle = Path("/content") / uploaded_name
     if DRIVE_FOLDER.exists() and not DRIVE_BUNDLE.exists():
         shutil.copy2(bundle, DRIVE_BUNDLE)
-        print("已同时保存到私有 Drive：", DRIVE_BUNDLE)
+        print("Also saved to Drive:", DRIVE_BUNDLE)
 
 if bundle is None or not bundle.exists():
-    raise FileNotFoundError("先设置 VCC_CORE_PRIVATE_BUNDLE，或把 vcc_core_private_bundle.zip 放到私有 Drive 的 VCC 文件夹")
+    raise FileNotFoundError("Set VCC_CORE_PRIVATE_BUNDLE, or put vcc_core_private_bundle.zip in the VCC folder of your Drive")
 
 def sha256_file(path):
     digest = hashlib.sha256()
@@ -217,22 +224,22 @@ def sha256_file(path):
 
 actual = sha256_file(bundle)
 if actual != EXPECTED_BUNDLE_SHA256:
-    raise RuntimeError(f"数据包校验失败：期望 {{EXPECTED_BUNDLE_SHA256}}，实际 {{actual}}")
-print("数据包：", bundle)
-print("SHA-256：", actual)
+    raise RuntimeError(f"Bundle checksum mismatch: expected {{EXPECTED_BUNDLE_SHA256}}, got {{actual}}")
+print("Bundle:", bundle)
+print("SHA-256:", actual)
 RUNTIME_ROOT.mkdir(parents=True, exist_ok=True)
 with ZipFile(bundle) as archive:
     for name in archive.namelist():
         if name.startswith("/") or ".." in Path(name).parts:
-            raise RuntimeError(f"不安全的归档路径：{{name}}")
+            raise RuntimeError(f"Unsafe archive path: {{name}}")
     archive.extractall(RUNTIME_ROOT)
-print("私有数据已解压到：", RUNTIME_ROOT)
+print("Inputs unpacked to:", RUNTIME_ROOT)
 """,
         ),
         _cell("code", source_cell),
         _cell(
             "code",
-            """# 从私有输入重新拟合、计算指标、核验并生成报告；不下载任何外部数据。
+            """# Refit, compute the metrics, run the checks and write the report from the embedded inputs; nothing is downloaded.
 import hashlib
 import json
 from pathlib import Path
@@ -268,13 +275,13 @@ for relative in (
     path = package / relative
     digest = sha256(path)
     if digest != expected.get(relative):
-        raise RuntimeError(f"发布资产校验失败：{relative}")
+        raise RuntimeError(f"Checksum mismatch for a bundled asset: {relative}")
     checked_files[relative] = {"sha256": digest, "bytes": path.stat().st_size}
 
 RESULT_ROOT.mkdir(parents=True, exist_ok=True)
-print("第 1 步：用供体响应重新拟合四折八参数模型并计算 13 个指标……", flush=True)
+print("Step 1: refitting the eight-parameter model on donor responses for four folds and computing the 13 metrics ...", flush=True)
 run_transfer(data_dir, RESULT_ROOT, steps=400)
-print("第 2 步：计算共享／特异分解和其他三系均值基线……", flush=True)
+print("Step 2: computing the shared/specific decomposition and the other-three-line mean baseline ...", flush=True)
 evaluate_baseline(data_dir, RESULT_ROOT / "shared_specific")
 evaluate_model(
     data_dir,
@@ -295,12 +302,12 @@ manifest_payload = {
 (RESULT_ROOT / "run_manifest.json").write_text(json.dumps(manifest_payload, indent=2) + "\\n")
 verified = verify_run(RESULT_ROOT)
 write_report(RESULT_ROOT)
-print(f"完成：{len(verified['checks'])} 项自动核验全部通过。结果目录：{RESULT_ROOT}")
+print(f"Done: all {len(verified['checks'])} automatic checks passed. Results in {RESULT_ROOT}")
 """,
         ),
         _cell(
             "code",
-            """# 直接查看八参数、共享／特异结果和权重图。
+            """# Show the eight parameters, the shared/specific results and the weight figure.
 import pandas as pd
 from IPython.display import Image, Markdown, display
 
@@ -309,18 +316,23 @@ display(weights)
 report = (RESULT_ROOT / "report.md").read_text(encoding="utf-8")
 display(Markdown(report))
 display(Image(filename=str(RESULT_ROOT / "learned_weights.png")))
-print("完整 HTML：", RESULT_ROOT / "report.html")
+print("Full HTML:", RESULT_ROOT / "report.html")
 """,
         ),
         _cell(
             "markdown",
-            """## 私有协作方式
+            """## Sharing this notebook
 
-1. 笔记本所有者和协作者把 `vcc_core_private_bundle.zip` 放到同一个私有 Drive 文件夹 `My Drive/VCC/`。协作者需要对这个文件夹有读取权限；如果由协作者重新运行并把新结果写回 Drive，则需要编辑权限。
-2. 把本笔记本也保存在这个私有文件夹，通过 Colab 的“共享”只邀请同事。仅共享笔记本不会自动共享 Drive 数据包，数据和笔记本必须分别位于协作者有权限的 Drive 位置。
-3. 每次新运行时，Colab 从数据包恢复输入并重新拟合、重新计算；结果不依赖 GitHub、公开 Release 或上一次运行的缓存。
+1. Put `vcc_core_private_bundle.zip` in one Drive folder, `My Drive/VCC/`. A reader needs
+   read access to that folder; write access only if they are to save new results back to it.
+2. Keep this notebook in the same folder and share it from Colab. Sharing the notebook does
+   not share the bundle: the data and the notebook each have to sit where the reader has
+   access.
+3. Every run restores the inputs from the bundle and refits from scratch. Nothing depends on
+   GitHub, on a public release, or on a cached previous run.
 
-自定义位置时可以设置 `VCC_CORE_PRIVATE_BUNDLE` 环境变量，或在第一个配置单元把 `DRIVE_BUNDLE` 改成实际路径。
+For a different location, set the `VCC_CORE_PRIVATE_BUNDLE` environment variable, or change
+`DRIVE_BUNDLE` in the first configuration cell.
 """,
         ),
     ]

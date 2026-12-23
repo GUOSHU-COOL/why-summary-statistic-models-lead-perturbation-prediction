@@ -4,9 +4,11 @@
 
 ### Changed
 
+- The repository is now entirely in English: the Chinese run notes were removed (the README
+  covers the same ground), and the Chinese progress messages of `reproduce_private.py` and
+  both Colab notebooks were translated.
 - The README is organised around the paper's claims: each experiment is listed with the
   figure it reproduces, followed by the values the reproduction lands on and their status.
-  The Chinese run notes (`运行说明_中文.md`) follow the same structure.
 - The quoted TabICL row of the shared/specific comparison is now the five-source adapter of
   this repository (0.348 / 0.630 / 0.176, Fig. 3e); the earlier single-source variant is not
   used in the paper and has been removed from `published_reference.json`. The quoted

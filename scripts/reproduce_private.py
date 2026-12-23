@@ -35,7 +35,7 @@ def read_parts_manifest() -> dict:
     path = PARTS_DIR / "manifest.json"
     if not path.exists():
         raise FileNotFoundError(
-            f"缺少私有运行数据清单：{path}。请确认已完整克隆私有仓库，而不是只下载了脚本。"
+            f"Missing the runtime-input manifest: {path}. Clone the whole repository rather than the scripts alone."
         )
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -45,28 +45,28 @@ def assemble_bundle(work_dir: Path, release: dict) -> Path:
     bundle = work_dir / release["bundle"]["name"]
     expected = release["bundle"]["sha256"]
     if bundle.exists() and sha256(bundle) == expected:
-        print(f"已有完整运行数据包：{bundle}", flush=True)
+        print(f"Runtime bundle already present: {bundle}", flush=True)
         return bundle
 
     temporary = bundle.with_suffix(bundle.suffix + ".tmp")
-    print(f"拼接 {len(release['parts'])} 个仓库内分片……", flush=True)
+    print(f"Reassembling {len(release['parts'])} committed parts ...", flush=True)
     with temporary.open("wb") as output:
         for item in release["parts"]:
             part = PARTS_DIR / item["name"]
             if not part.exists():
                 temporary.unlink(missing_ok=True)
-                raise FileNotFoundError(f"缺少数据分片：{part}")
+                raise FileNotFoundError(f"Missing part: {part}")
             if part.stat().st_size != item["bytes"] or sha256(part) != item["sha256"]:
                 temporary.unlink(missing_ok=True)
-                raise RuntimeError(f"数据分片校验失败：{part}")
+                raise RuntimeError(f"Checksum mismatch for part: {part}")
             with part.open("rb") as source:
                 shutil.copyfileobj(source, output, length=1024 * 1024)
     actual = sha256(temporary)
     if actual != expected:
         temporary.unlink(missing_ok=True)
-        raise RuntimeError(f"完整数据包校验失败：期望 {expected}，实际 {actual}")
+        raise RuntimeError(f"Checksum mismatch for the bundle: expected {expected}, got {actual}")
     temporary.replace(bundle)
-    print(f"完整数据包校验通过：{expected}", flush=True)
+    print(f"Bundle checksum verified: {expected}", flush=True)
     return bundle
 
 
@@ -78,23 +78,23 @@ def extract_inputs(bundle: Path, work_dir: Path, expected_snapshot: dict) -> Pat
         and snapshot.stat().st_size == expected_snapshot["bytes"]
         and sha256(snapshot) == expected_snapshot["sha256"]
     ):
-        print(f"已有校验通过的统计快照：{snapshot}", flush=True)
+        print(f"Verified statistics snapshot already present: {snapshot}", flush=True)
         return runtime
 
-    print("解压只读输入、紧凑特征和文档……", flush=True)
+    print("Unpacking the read-only inputs, compact priors and documentation ...", flush=True)
     runtime.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(bundle) as archive:
         for name in archive.namelist():
             path = Path(name)
             if path.is_absolute() or ".." in path.parts:
-                raise RuntimeError(f"不安全的归档路径：{name}")
+                raise RuntimeError(f"Unsafe archive path: {name}")
         archive.extractall(runtime)
     if (
         not snapshot.exists()
         or snapshot.stat().st_size != expected_snapshot["bytes"]
         or sha256(snapshot) != expected_snapshot["sha256"]
     ):
-        raise RuntimeError("解压后的 PIE 统计快照校验失败")
+        raise RuntimeError("Checksum mismatch for the unpacked PIE statistics snapshot")
     return runtime
 
 
@@ -116,7 +116,7 @@ def check_release_assets(package: Path) -> dict[str, dict[str, object]]:
         path = package / relative
         actual = digest(path)
         if actual != expected.get(relative):
-            raise RuntimeError(f"项目资产校验失败：{relative}")
+            raise RuntimeError(f"Checksum mismatch for a bundled asset: {relative}")
         checked[relative] = {"sha256": actual, "bytes": path.stat().st_size}
     return checked
 
@@ -127,7 +127,7 @@ def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool, 
     bundle = assemble_bundle(work_dir, release)
     runtime = extract_inputs(bundle, work_dir, release["snapshot"])
     if prepare_only:
-        print(f"输入准备完成：{runtime}", flush=True)
+        print(f"Inputs ready: {runtime}", flush=True)
         return
 
     source = REPO_ROOT / "src"
@@ -151,12 +151,12 @@ def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool, 
     do_2 = experiment in ("transfer", "all")
 
     if do_1:
-        print("实验 1（未见细胞系、已见扰动）：共享／特异分解，其他三系均值基线……", flush=True)
+        print("Experiment 1 (unseen cell line, seen perturbations): shared/specific decomposition, other-three-line mean baseline ...", flush=True)
         evaluate_baseline(data_dir, output_dir / "shared_specific")
         if experiment == "shared_specific":
             verify_shared_specific(output_dir)
     if do_2:
-        print("实验 2（未见细胞系、未见扰动）：用供体响应拟合四折八参数模型并计算 13 个指标……", flush=True)
+        print("Experiment 2 (unseen cell line, unseen perturbations): fitting the eight-parameter model on donor responses for four folds and computing the 13 metrics ...", flush=True)
         run_transfer(data_dir, output_dir, steps=steps)
         evaluate_baseline(data_dir, output_dir / "shared_specific", setting=TRANSFER_SETTING)
         evaluate_model(
@@ -178,14 +178,14 @@ def reproduce(output_dir: Path, work_dir: Path, steps: int, prepare_only: bool, 
     }
     (output_dir / "run_manifest.json").write_text(json.dumps(manifest_payload, indent=2) + "\n", encoding="utf-8")
     if experiment in ("shared_specific", "transfer"):
-        print(f"完成：实验 {'1' if do_1 else '2'} 的自动核验全部通过（verification_{experiment}.json）。", flush=True)
-        print("两个实验都跑完后，用 --experiment report 合并核验并生成报告。", flush=True)
+        print(f"Done: every automatic check of experiment {'1' if do_1 else '2'} passed (verification_{experiment}.json).", flush=True)
+        print("Once both experiments have run, use --experiment report to combine the checks and write the report.", flush=True)
         return
-    print("自动核验并生成报告……", flush=True)
+    print("Running the automatic checks and writing the report ...", flush=True)
     verified = verify_run(output_dir)
     write_report(output_dir)
-    print(f"完成：{len(verified['checks'])} 项自动核验全部通过。", flush=True)
-    print(f"报告：{output_dir / 'report.html'}", flush=True)
+    print(f"Done: all {len(verified['checks'])} automatic checks passed.", flush=True)
+    print(f"Report: {output_dir / 'report.html'}", flush=True)
 
 
 def main(argv: list[str] | None = None) -> None:
