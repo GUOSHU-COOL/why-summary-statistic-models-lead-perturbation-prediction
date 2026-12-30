@@ -1,6 +1,6 @@
 # Third-party material and provenance
 
-The core implementation in `src/vcc_core/` is maintained by this project. It does not import the PIE package, model code, or private server code.
+The core implementation in `src/vcc_core/` is maintained by this project. It does not import the PIE package or its model code.
 
 `tests/fixtures/pie_metric_oracle.json` is a compatibility fixture copied from the public PIE repository at commit `e6eae9f78a05961edd6e090183e3bccb15950e8c`. That upstream repository carries Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`); the fixture remains under those upstream terms and is used only to check metric compatibility. The fixture does not ship in the Python wheel.
 

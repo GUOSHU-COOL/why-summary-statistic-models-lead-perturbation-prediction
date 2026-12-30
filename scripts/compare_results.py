@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare a fresh run in ``results/`` against the reference run in ``expected_results/``.
 
-``vcc-core reproduce`` and ``scripts/reproduce_private.py`` already fail loudly when a
+``vcc-core reproduce`` and ``scripts/reproduce.py`` already fail loudly when a
 published anchor drifts.  This script answers the other question: did *this* machine
 produce the same numbers as the run that is committed to the repository?  It compares
 every learned scalar, every one of the 13 metrics per fold and in the four-fold mean,

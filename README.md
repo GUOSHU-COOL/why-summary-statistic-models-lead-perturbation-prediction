@@ -50,11 +50,12 @@ on `unseen_ctx_pert`. Every output row records which set produced it. See
 | `src/vcc_tabicl/` | experiment 3: adapter, scoring, aggregation |
 | `configs/tabicl/` | TabICL hyper-parameters, pinned data revisions, seed |
 | `src/vcc_core/configs/` | pinned data manifest and published reference values for experiments 1–2 |
-| `data/` | downloaded inputs (git-ignored), see [data/README.md](data/README.md) |
-| `scripts/` | `reproduce_private.py`, `compare_results.py`; `scripts/tabicl/` for experiment 3 |
+| `runtime_input/` | the input of experiments 1–2, committed: one 275 MB bundle in four checksummed parts; nothing to download |
+| `data/` | inputs downloaded for experiment 3 (git-ignored), see [data/README.md](data/README.md) |
+| `scripts/` | `reproduce.py`, `compare_results.py`; `scripts/tabicl/` for experiment 3 |
 | `expected_results/` | verified outputs: top level for experiments 1–2, `tabicl/` for experiment 3 |
 | `docs/` | method, metrics, data, reproduction notes |
-| `examples/`, `notebooks/`, `tests/` | minimal example, Colab notebooks, unit tests |
+| `examples/`, `notebooks/`, `tests/` | minimal example, Colab notebook, unit tests |
 | `requirements-lock.txt`, `requirements-tabicl.txt`, `environment.yml`, `pyproject.toml` | pinned environments |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md` | license (MIT), third-party terms, change log |
 
@@ -81,7 +82,7 @@ conda env create -f environment.yml && conda activate vcc-tabicl
 | Train/test splits | [`arcinstitute/PIE_splits`](https://huggingface.co/datasets/arcinstitute/PIE_splits) | 1, 2, 3 |
 | Knowledge sources (ESM2, STRING, DepMap, NCBI text, perturbation text) | [`arcinstitute/PIE_sources`](https://huggingface.co/datasets/arcinstitute/PIE_sources) | 2, 3 |
 | Raw DE p-values | the `de/*.parquet` files of the response dataset above, rearranged by `scripts/tabicl/build_raw_pvalues.py` | 3 |
-| Compact runtime snapshot (244 MB) | committed in four checksummed parts under `private_runtime/` | 1, 2 |
+| Compact runtime snapshot (244 MB) | committed in four checksummed parts under `runtime_input/` | 1, 2 |
 | TabICL checkpoint | [`jingang/TabICL`](https://huggingface.co/jingang/TabICL), file `tabicl-regressor-v2-20260212.ckpt`; SHA-256 checked at run time, not redistributed | 3 |
 | HGNC gene families, STRING v12 edges | reduced tables in `src/vcc_core/assets/` with provenance beside them | 2 |
 
@@ -94,7 +95,7 @@ download commands below reach the network; every analysis step is offline.
 ### Experiment 1 — unseen cell line, seen perturbations (Fig. 3e; CPU, about a minute)
 
 ```bash
-python scripts/reproduce_private.py --experiment shared_specific
+python scripts/reproduce.py --experiment shared_specific
 ```
 
 Results in `results/shared_specific/`, checks in `results/verification_shared_specific.json`.
@@ -104,7 +105,7 @@ model's predictions through the same evaluator: [PREDICTIONS](docs/PREDICTIONS.m
 ### Experiment 2 — unseen cell line, unseen perturbations (Fig. 4c, d; CPU, a few minutes)
 
 ```bash
-python scripts/reproduce_private.py --experiment transfer
+python scripts/reproduce.py --experiment transfer
 ```
 
 Results in `results/transfer/` (the eight learned scalars, 13 metrics per fold) and, for the

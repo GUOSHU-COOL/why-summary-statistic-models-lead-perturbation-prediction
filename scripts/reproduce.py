@@ -2,7 +2,7 @@
 """Recompute the VCC core results from files committed beside this script.
 
 The repository path is derived from this file, so the command works from the
-repository root or any other working directory after a private GitHub clone.
+repository root or from any other working directory.
 """
 
 from __future__ import annotations
@@ -18,8 +18,8 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PARTS_DIR = REPO_ROOT / "private_runtime"
-DEFAULT_WORK_DIR = REPO_ROOT / ".vcc_core_private"
+PARTS_DIR = REPO_ROOT / "runtime_input"
+DEFAULT_WORK_DIR = REPO_ROOT / ".vcc_core_work"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "results"
 
 

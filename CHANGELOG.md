@@ -4,8 +4,21 @@
 
 ### Changed
 
+- Nothing in the repository is called "private" any more, which only ever misled a reader of
+  a public repository: `private_runtime/` is `runtime_input/`, `scripts/reproduce_private.py`
+  is `scripts/reproduce.py`, the working directory `.vcc_core_private/` is `.vcc_core_work/`,
+  and the bundle and its parts are `vcc_core_runtime_bundle.zip*`. The bundle was rebuilt so
+  that the file inside it is `README.txt`; every member's bytes, and the snapshot checksum
+  `c93baaf0...`, are unchanged.
+- `notebooks/VCC_Core_Private_Colab.ipynb` was removed. It described a Google Drive folder
+  that only the authors can share, which is of no use to a reader; `VCC_Core_Quickstart.ipynb`
+  is the Colab path. `scripts/build_private_colab.py` therefore became
+  `scripts/build_runtime_parts.py` and now only rebuilds the committed parts.
+- `pyproject.toml`: the distribution is `vcc-core` rather than the former repository name,
+  with author and repository metadata; `LICENSE` names the copyright holder.
+
 - The repository is now entirely in English: the Chinese run notes were removed (the README
-  covers the same ground), and the Chinese progress messages of `reproduce_private.py` and
+  covers the same ground), and the Chinese progress messages of `reproduce.py` and
   both Colab notebooks were translated.
 - The README is organised around the paper's claims: each experiment is listed with the
   figure it reproduces, followed by the values the reproduction lands on and their status.
@@ -18,7 +31,7 @@
 
 ### Added
 
-- `scripts/reproduce_private.py --experiment {shared_specific,transfer,report,all}`: the two analyses can be run and verified separately (per-experiment `verification_*.json`); the combined run is unchanged and still agrees with `expected_results/` (182 values within 1e-06).
+- `scripts/reproduce.py --experiment {shared_specific,transfer,report,all}`: the two analyses can be run and verified separately (per-experiment `verification_*.json`); the combined run is unchanged and still agrees with `expected_results/` (182 values within 1e-06).
 - `src/vcc_tabicl/`, `configs/tabicl/`, `scripts/tabicl/`, `docs/TABICL.md`, `expected_results/tabicl/`: the five-source TabICL reproduction, scored with this repository's own PIE metrics (agrees with the original scoring to 2.8e-8).
 
 ### Fixed
@@ -46,7 +59,7 @@
   baseline total against the published 0.32423593197524836 (tolerance 1e-05, current
   residual 4.2e-08) and the four pair counts. 14 checks became 16.
 
-- The private bundle builder hard-coded the snapshot's size and checksum, which would
+- The runtime-input builder hard-coded the snapshot's size and checksum, which would
   have gone stale on any rebuild. Both are now read from the file.
 
 ### Added

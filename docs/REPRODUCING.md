@@ -7,16 +7,16 @@ Two paths. Both are offline after dependencies are installed, and both end in
 
 ```bash
 python -m pip install -e .
-python scripts/reproduce_private.py --experiment shared_specific   # experiment 1 (Fig. 3e): seen perturbations
-python scripts/reproduce_private.py --experiment transfer          # experiment 2 (Fig. 4d): unseen perturbations
-python scripts/reproduce_private.py --experiment report            # combine, verify, write the report
+python scripts/reproduce.py --experiment shared_specific   # experiment 1 (Fig. 3e): seen perturbations
+python scripts/reproduce.py --experiment transfer          # experiment 2 (Fig. 4d): unseen perturbations
+python scripts/reproduce.py --experiment report            # combine, verify, write the report
 ```
 
 Without `--experiment` the script runs all three steps. Each experiment writes its own
 `verification_<experiment>.json`; the combined `verification.json` and `report.html` come from `report`.
 
-`reproduce_private.py` reassembles the runtime input from the four committed files in
-`private_runtime/`, verifies each part and the whole against `private_runtime/manifest.json`,
+`reproduce.py` reassembles the runtime input from the four committed files in
+`runtime_input/`, verifies each part and the whole against `runtime_input/manifest.json`,
 unpacks the read-only snapshot, refits all four transfer folds, recomputes every metric
 and both shared/specific settings, runs the automatic checks and writes the report. It
 derives every path from its own location, so an absolute call from another directory

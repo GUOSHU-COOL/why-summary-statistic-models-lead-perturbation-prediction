@@ -3,10 +3,12 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vcc-core-repro"
+name = "vcc-core"
 version = "0.1.0"
 description = "Reproducible shared/specific evaluation and eight-parameter response transfer for PIE data"
 readme = "README.md"
+authors = [{ name = "Shuyu Guo", email = "guoshuyu@ioz.ac.cn" }]
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
   "huggingface-hub>=0.28,<2",
@@ -16,6 +18,9 @@ dependencies = [
   "requests>=2.31,<3",
   "scipy>=1.11,<2",
 ]
+
+[project.urls]
+Repository = "https://github.com/GUOSHU-COOL/why-summary-statistic-models-lead-perturbation-prediction"
 
 [project.scripts]
 vcc-core = "vcc_core.cli:main"

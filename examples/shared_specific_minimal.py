@@ -147,7 +147,7 @@ def real_data(data_dir: Path, fold: str = "hepg2") -> None:
 def main() -> None:
     repository = Path(__file__).resolve().parents[1]
     for candidate in (
-        repository / ".vcc_core_private/runtime/data",  # scripts/reproduce_private.py
+        repository / ".vcc_core_work/runtime/data",  # scripts/reproduce.py
         repository / ".vcc_core/data",                 # vcc-core download / reproduce
         repository / "work/data",                      # a manual full-PIE checkout
     ):
@@ -155,7 +155,7 @@ def main() -> None:
             real_data(candidate)
             return
     print("No snapshot found, so here is the arithmetic on synthetic arrays instead.")
-    print("Run scripts/reproduce_private.py once to see it on real data.\n")
+    print("Run scripts/reproduce.py once to see it on real data.\n")
     synthetic()
 
 

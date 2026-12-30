@@ -1,11 +1,11 @@
-.PHONY: help install install-dev install-locked reproduce reproduce-private compare test check clean-results
+.PHONY: help install install-dev install-locked reproduce reproduce-input compare test check clean-results
 
 help:
 	@echo "install           editable install"
 	@echo "install-dev       editable install with the test extras"
 	@echo "install-locked    the exact versions that produced expected_results/"
 	@echo "reproduce         run from public data into results/"
-	@echo "reproduce-private run from the committed runtime input into results/"
+	@echo "reproduce-input   run from the committed runtime input into results/"
 	@echo "compare           diff results/ against the reference run in expected_results/"
 	@echo "test              unit tests"
 	@echo "check             test + compare"
@@ -24,8 +24,8 @@ install-locked:
 reproduce:
 	vcc-core reproduce --data-dir .vcc_core/data --output-dir results
 
-reproduce-private:
-	python scripts/reproduce_private.py
+reproduce-input:
+	python scripts/reproduce.py
 
 compare:
 	python scripts/compare_results.py
